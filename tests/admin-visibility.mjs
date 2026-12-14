@@ -45,12 +45,12 @@ test('admin controls remain hidden until an authenticated session is restored', 
 });
 
 test('restored admin session checks the exact configured user before enabling admin mode', () => {
-    const start = appScript.indexOf('async function restoreAdminSession');
+    const start = appScript.indexOf('function restoreAdminSession');
     assert.ok(start >= 0, 'Admin session restoration function must exist');
     const end = appScript.indexOf('async function logoutAdmin', start);
     assert.ok(end > start, 'Admin session restoration function must have a clear boundary');
     const restore = appScript.slice(start, end);
-    const identityCheck = restore.indexOf('data.user.id !== adminAuthConfig.adminUserId');
+    const identityCheck = restore.indexOf('userData.user.id !== adminAuthConfig.adminUserId');
     const enable = restore.indexOf('enableAdminMode(false)');
     assert.ok(identityCheck >= 0, 'Restored session must validate the configured admin UUID');
     assert.ok(enable > identityCheck, 'Admin mode may only be enabled after identity validation');
