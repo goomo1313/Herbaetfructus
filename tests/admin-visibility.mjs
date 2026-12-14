@@ -4,9 +4,9 @@ import { createContext, runInContext, Script } from 'node:vm';
 import test from 'node:test';
 
 const html = readFileSync('index.html', 'utf8');
-const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]).filter(script => script.trim());
-const appScript = inlineScripts.join('\\n');
+const appScript = inlineScripts.join('\n');
 
 function createSite() {
     const classes = new Set();
@@ -37,7 +37,7 @@ function createSite() {
 test('admin controls remain hidden until an authenticated session is restored', () => {
     assert.equal(inlineScripts.length, 1);
     assert.doesNotThrow(() => new Script(appScript));
-    assert.match(html, /#adminBar\\s*\\{[^}]*display:\\s*none/s);
+    assert.match(html, /#adminBar\s*\{[^}]*display:\s*none/s);
 
     const { context, classes } = createSite();
     assert.equal(runInContext('adminAuthenticated', context), false);
