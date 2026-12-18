@@ -3785,12 +3785,11 @@
             persistSelectionToBrowser();
         }
 
-        async function handleFormSubmit(event) {
-            // FormSubmit AJAX: zostávame na stránke a vieme návštevníkovi
-            // zobraziť skutočnú odpoveď služby namiesto tichého presmerovania.
+        function handleFormSubmit(event) {
+            // Zrušíme natívne odoslanie vždy; platný formulár spracuje sendInquiry().
             if (event) {
                 event.preventDefault();
-                event.stopPropagation();
+                event.stopPropagation?.();
             }
             const form = document.getElementById('contactForm');
             if (!form) {
@@ -3839,7 +3838,6 @@
                 return false;
             }
 
-            // Pred odoslaním aktualizujeme skrytý súhrn košíka.
             const summary = document.getElementById('orderSummary');
             const cartSummary = document.getElementById('cartSummaryContent');
             if (summary && cartSummary) summary.value = cartSummary.innerText.trim();
@@ -3849,15 +3847,26 @@
                 submitButton.textContent = 'Odosielam dopyt…';
             }
 
+            // Validácia je synchrónna. Samotné odoslanie beží samostatne,
+            // aby formulár aj testy vždy dostali jednoznačný výsledok true/false.
+            sendInquiry(form, submitButton, recipientEmail);
+            return true;
+        }
+
+        async function sendInquiry(form, submitButton, recipientEmail) {
             const controller = new AbortController();
-            const requestTimeout = setTimeout(() => controller.abort(), 15000);
+            const requestTimeout = setTimeout(() => controller.abort(), 20000);
             try {
-                // FormSubmit AJAX endpoint očakáva štandardné multipart/form-data.
-                // Content-Type nechávame prehliadaču, aby doplnil správny boundary.
-                const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(recipientEmail), {
+                // Používame presne formát z oficiálnej AJAX dokumentácie FormSubmit:
+                // JSON + Content-Type application/json.
+                const payload = Object.fromEntries(new FormData(form).entries());
+                const response = await fetch('https://formsubmit.co/ajax/' + recipientEmail, {
                     method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: new FormData(form),
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload),
                     signal: controller.signal
                 });
 
@@ -3865,20 +3874,21 @@
                 try {
                     result = await response.json();
                 } catch (_) {
-                    throw new Error('Služba na odosielanie e-mailov vrátila nečitateľnú odpoveď. Skús to neskôr.');
+                    throw new Error('Služba na odosielanie e-mailov vrátila nečitateľnú odpoveď.');
                 }
 
                 if (!response.ok || String(result.success) !== 'true') {
-                    throw new Error(result.message || 'Dopyt sa nepodarilo odoslať.');
+                    throw new Error(result.message || 'Služba odmietla dopyt.');
                 }
 
+                // Košík sa môže vymazať až po potvrdení úspešnej odpovede servera.
                 try { sessionStorage.setItem('herba_inquiry_pending_v1', String(Date.now())); } catch (_) {}
                 const returnUrl = document.getElementById('formReturnUrl')?.value;
                 window.location.href = returnUrl || new URL('./dakujeme.html', window.location.href).href;
             } catch (error) {
                 console.error('Odoslanie dopytu zlyhalo:', error);
                 const message = error && error.name === 'AbortError'
-                    ? 'Služba neodpovedala do 15 sekúnd. Skontroluj internetové pripojenie a skús to znova.'
+                    ? 'Služba neodpovedala do 20 sekúnd. Skontroluj internetové pripojenie a skús to znova.'
                     : (error.message || 'Skontroluj internetové pripojenie a skús to znova.');
                 alert('Dopyt sa nepodarilo odoslať. ' + message);
                 if (submitButton) {
@@ -3888,7 +3898,6 @@
             } finally {
                 clearTimeout(requestTimeout);
             }
-            return false;
         }
 
         // Jediná vstupná cesta odoslania: zachytíme submit skôr, než prehliadač
