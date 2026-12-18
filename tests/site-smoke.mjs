@@ -86,7 +86,7 @@ test('order rejects empty selections and quantities above stock', () => {
     qty.value = '2';
     const valid = { prevented: false, preventDefault() { this.prevented = true; } };
     assert.equal(submit(valid), true);
-    assert.equal(valid.prevented, false);
+    assert.equal(valid.prevented, true);
 });
 
 test('product-card quantity stops at available stock', () => {
