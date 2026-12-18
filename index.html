@@ -3782,12 +3782,21 @@
             persistSelectionToBrowser();
         }
 
-        function handleFormSubmit(event) {
-            // Odoslanie riadime explicitne, aby sa formulár nespoliehal na implicitné
-            // správanie inline onsubmit v mobilných prehliadačoch.
-            event.preventDefault();
+        async function handleFormSubmit(event) {
+            // FormSubmit AJAX: zostávame na stránke a vieme návštevníkovi
+            // zobraziť skutočnú odpoveď služby namiesto tichého presmerovania.
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
             const form = document.getElementById('contactForm');
-            if (!form) return false;
+            if (!form) {
+                alert('Formulár sa nenašiel. Obnov stránku a skús to znova.');
+                return false;
+            }
+
+            const submitButton = form.querySelector('.btn-submit');
+            if (submitButton && submitButton.disabled) return false;
 
             if (isOrderFormPaused()) {
                 alert('Formulár je momentálne pozastavený. Nezáväzné dopyty teraz neprijímame.');
@@ -3800,10 +3809,6 @@
                 alert('Formulár ešte nemá nastavený cieľový e-mail. Správca ho musí nastaviť v administrácii cez tlačidlo „E-mail“.');
                 return false;
             }
-
-            // Ak sa nastavenie adresy ešte nestihlo premietnuť do formulára,
-            // doplníme cieľ priamo pred odoslaním.
-            form.action = 'https://formsubmit.co/' + encodeURIComponent(recipientEmail);
 
             const selectorItems = document.querySelectorAll('#formTomatoSelector .selector-item');
             const problems = [];
@@ -3831,15 +3836,50 @@
                 return false;
             }
 
-            try { sessionStorage.setItem('herba_inquiry_pending_v1', String(Date.now())); } catch (_) {}
-            const submitButton = form.querySelector('button[type="submit"]');
+            // Pred odoslaním aktualizujeme skrytý súhrn košíka.
+            const summary = document.getElementById('orderSummary');
+            const cartSummary = document.getElementById('cartSummaryContent');
+            if (summary && cartSummary) summary.value = cartSummary.innerText.trim();
+
             if (submitButton) {
                 submitButton.disabled = true;
                 submitButton.textContent = 'Odosielam dopyt…';
             }
 
-            // Natívne odoslanie obíde opätovné spustenie onsubmit handlera.
-            HTMLFormElement.prototype.submit.call(form);
+            try {
+                const payload = Object.fromEntries(new FormData(form).entries());
+                const response = await fetch('https://formsubmit.co/ajax/' + recipientEmail, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                let result;
+                try {
+                    result = await response.json();
+                } catch (_) {
+                    throw new Error('Služba na odosielanie e-mailov vrátila nečitateľnú odpoveď. Skús to neskôr.');
+                }
+
+                // FormSubmit vracia success ako text "true"/"false", nie boolean.
+                if (!response.ok || String(result.success) !== 'true') {
+                    throw new Error(result.message || 'Dopyt sa nepodarilo odoslať.');
+                }
+
+                try { sessionStorage.setItem('herba_inquiry_pending_v1', String(Date.now())); } catch (_) {}
+                const returnUrl = document.getElementById('formReturnUrl')?.value;
+                window.location.href = returnUrl || new URL('./dakujeme.html', window.location.href).href;
+            } catch (error) {
+                console.error('Odoslanie dopytu zlyhalo:', error);
+                alert('Dopyt sa nepodarilo odoslať. ' + (error.message || 'Skontroluj internetové pripojenie a skús to znova.'));
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Odoslať nezáväzný dopyt';
+                }
+            }
             return false;
         }
 
