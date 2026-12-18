@@ -48,14 +48,14 @@
     <main id="obsah" class="confirmation-card">
       <div class="confirmation-icon" aria-hidden="true">✓</div>
       <h1>Ďakujeme za váš dopyt</h1>
-      <p>Formulár bol odoslaný prostredníctvom služby FormSubmit. Ak bol doručený, správca projektu Herba et Fructus sa s vami môže spojiť e-mailom.</p>
+      <p>Váš nezáväzný dopyt bol prijatý serverom Herba et Fructus a e-mailové upozornenie bolo odoslané správcovi. Odpoveď vám príde na zadanú e-mailovú adresu.</p>
       <p class="confirmation-note"><strong>Ide iba o nezáväzný dopyt.</strong> Odoslanie nezakladá povinnosť platby, rezerváciu, potvrdenú objednávku ani záväzok poskytnúť semená. Prípadné ďalšie kroky závisia aj od príslušných právnych podmienok.</p>
       <a class="confirmation-return" href="./index.html">Späť na Herba et Fructus</a>
       <small>Ak e-mail neprišiel alebo potrebujete dopyt zmeniť, môžete poslať nový dopyt prostredníctvom stránky.</small>
     </main>
     <footer class="confirmation-footer">© Herba et Fructus · Osobný projekt · <a href="/">Domov</a></footer>
     <script>
-      // Zmaž anonymný lokálny výber iba po návrate z platného odoslania FormSubmit.
+      // Zmaž anonymný lokálny výber iba po potvrdení úspešného odoslania dopytu serverom.
       // Samotné otvorenie ďakovnej stránky nesmie vymazať rozpracovaný dopyt.
       try {
         const submitted = Number(sessionStorage.getItem('herba_inquiry_pending_v1'));
