@@ -1250,7 +1250,7 @@
             </div>
             <div style="margin-top:22px;padding:20px;background:#f8faf7;border:1px solid #dce5d8;border-radius:12px;line-height:1.75;">
                 <h3 style="color:var(--primary-color);margin-bottom:8px;">Základné informácie o osobných údajoch</h3>
-                <p>Pri nezáväznom dopyte vyžadujeme iba meno, e-mail a vybraný zoznam odrôd; prípadná správa je dobrovoľná. Údaje sú potrebné, aby správca projektu mohol odpovedať na otázku, a nepoužívajú sa na automatické marketingové správy. Formulár odosiela údaje cez <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> do e-mailovej schránky správcu. Podľa <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">dokumentácie služby</a> uchováva FormSubmit prijaté dopyty vo vlastnom systéme 30 dní; uložené e-mailové správy majú samostatný režim uchovávania.</p>
+                <p>Pri nezáväznom dopyte vyžadujeme iba meno, e-mail a vybraný zoznam odrôd; prípadná správa je dobrovoľná. Údaje sú potrebné, aby správca projektu mohol odpovedať na otázku, a nepoužívajú sa na automatické marketingové správy. Dopyt sa bezpečne uloží v databáze projektu Supabase a e-mailové upozornenie sa odosiela cez službu Resend do e-mailovej schránky správcu. Prístup k uloženým dopytom je obmedzený na serverovú časť projektu.</p>
                 <p style="margin-top:12px;">Otázku k svojim údajom, ich oprave alebo vymazaniu môžete poslať odpoveďou na e-mailovú komunikáciu so správcom projektu. Informácie o právach dotknutých osôb poskytuje aj <a href="https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/" target="_blank" rel="noopener noreferrer">Úrad na ochranu osobných údajov SR</a>. Identifikácia prevádzkovateľa, presný právny základ a lehoty uchovávania jeho e-mailovej komunikácie musia byť ešte doplnené pred plnohodnotnou verejnou prevádzkou.</p>
                 
             </div>
@@ -3849,37 +3849,52 @@
 
             // Validácia je synchrónna. Samotné odoslanie beží samostatne,
             // aby formulár aj testy vždy dostali jednoznačný výsledok true/false.
-            sendInquiry(form, submitButton, recipientEmail);
+            sendInquiry(form, submitButton);
             return true;
         }
 
-        async function sendInquiry(form, submitButton, recipientEmail) {
+        async function sendInquiry(form, submitButton) {
             let requestTimeout = null;
             try {
-                const controller = new AbortController();
-                requestTimeout = setTimeout(() => controller.abort(), 20000);
+                const config = window.HERBA_CONFIG || {};
+                const supabaseUrl = String(config.supabaseUrl || '').replace(/\\/$/, '');
+                const publishableKey = String(config.supabaseAnonKey || '').trim();
+                if (!/^https:\\/\\//i.test(supabaseUrl) || !publishableKey) {
+                    throw new Error('Spojenie s bezpečným formulárovým serverom nie je nakonfigurované.');
+                }
 
-                // FormSubmit pre AJAX výslovne dokumentuje JSON payload.
+                const controller = new AbortController();
+                requestTimeout = setTimeout(() => controller.abort(), 25000);
                 const payload = Object.fromEntries(new FormData(form).entries());
-                const response = await fetch('https://formsubmit.co/ajax/' + recipientEmail, {
+                delete payload._subject;
+                delete payload._template;
+                delete payload._next;
+                payload.submission_id = form.dataset.submissionId || (crypto.randomUUID
+                    ? crypto.randomUUID()
+                    : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                        const r = Math.random() * 16 | 0;
+                        return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+                    }));
+                form.dataset.submissionId = payload.submission_id;
+
+                const response = await fetch(supabaseUrl + '/functions/v1/submit-inquiry', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
+                        'apikey': publishableKey,
+                        'Authorization': 'Bearer ' + publishableKey,
                         'Accept': 'application/json'
                     },
                     body: JSON.stringify(payload),
                     signal: controller.signal
                 });
 
-                let result;
-                try {
-                    result = await response.json();
-                } catch (_) {
-                    throw new Error('Služba na odosielanie e-mailov vrátila nečitateľnú odpoveď.');
-                }
-
-                if (!response.ok || String(result.success) !== 'true') {
-                    throw new Error(result.message || 'Služba odmietla dopyt.');
+                let result = {};
+                try { result = await response.json(); } catch (_) {}
+                if (!response.ok || result.success !== true) {
+                    const error = new Error(result.message || 'Server dopyt neprijal. Skúste to znova.');
+                    error.saved = result.saved === true;
+                    throw error;
                 }
 
                 try { sessionStorage.setItem('herba_inquiry_pending_v1', String(Date.now())); } catch (_) {}
@@ -3888,11 +3903,13 @@
             } catch (error) {
                 console.error('Odoslanie dopytu zlyhalo:', error);
                 const message = error && error.name === 'AbortError'
-                    ? 'Služba neodpovedala do 20 sekúnd. Skontroluj pripojenie a skús to znova.'
+                    ? 'Server neodpovedal do 25 sekúnd. Dopyt neodosielajte opakovane, kým neskontrolujeme jeho stav.'
                     : (error && error.name === 'TypeError'
-                        ? 'Prehliadač sa nedokázal spojiť so službou FormSubmit. Môže ísť o výpadok služby alebo blokovanie spojenia.'
-                        : (error.message || 'Skontroluj internetové pripojenie a skús to znova.'));
-                alert('Dopyt sa nepodarilo odoslať. ' + message);
+                        ? 'Nepodarilo sa spojiť so serverom dopytov. Skontrolujte internetové pripojenie.'
+                        : (error.message || 'Skontrolujte pripojenie a skúste to znova.'));
+                alert((error && error.saved
+                    ? 'Dopyt sa bezpečne uložil, ale e-mailové upozornenie sa nepodarilo odoslať. '
+                    : 'Dopyt sa nepodarilo odoslať. ') + message);
                 if (submitButton) {
                     submitButton.disabled = false;
                     submitButton.textContent = 'Odoslať nezáväzný dopyt';
@@ -3901,7 +3918,6 @@
                 if (requestTimeout !== null) clearTimeout(requestTimeout);
             }
         }
-
         // Jediná vstupná cesta odoslania: zachytíme submit skôr, než prehliadač
         // môže vykonať natívnu navigáciu na externú službu.
         const inquiryForm = document.getElementById('contactForm');
