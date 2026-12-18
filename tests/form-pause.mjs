@@ -19,6 +19,7 @@ function environment() {
         },
         submit: { disabled: false },
         contactForm: {
+            addEventListener() {},
             reportValidity() { return true; },
             querySelector() { return controls.submit; }
         }
