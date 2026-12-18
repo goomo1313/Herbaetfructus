@@ -33,7 +33,7 @@ function environment() {
     querySelector(){return null;},
     getElementById(id){
       if(id==='clearSavedCartButton')return clear;
-      if(id==='contactForm')return {reportValidity(){return true;},querySelector(){return {disabled:false};}};
+      if(id==='contactForm')return {addEventListener(){},reportValidity(){return true;},querySelector(){return {disabled:false};}};
       if(id==='orderSummary')return {value:''};
       if(id==='cartSummaryContent')return {innerText:'Ildi × 1'};
       return null;
