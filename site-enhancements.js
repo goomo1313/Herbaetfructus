@@ -380,33 +380,35 @@
         const visibleCards=matchingCards.slice(0,limit);
         visibleCards.forEach(card=>{card.style.display='flex';});
         shown=visibleCards.length;
-        let more=grid.parentElement?.querySelector('[data-catalogue-more="'+sectionId+'"]');
-        if(!more) {
-            more=document.createElement('div');
-            more.dataset.catalogueMore=sectionId;
-            more.className='catalogue-load-more';
-            more.style.cssText='display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 8px;';
-            grid.insertAdjacentElement('afterend',more);
-        }
-        more.replaceChildren();
-        more.hidden=false;
-        if(matchingCards.length>shown) {
-            const button=document.createElement('button');
-            button.type='button';
-            button.className='catalogue-load-more-button';
-            button.textContent='Načítať ďalšie odrody ('+Math.min(CATALOGUE_PAGE_SIZE,matchingCards.length-shown)+')';
-            button.style.cssText='border:0;border-radius:28px;padding:12px 25px;background:#2C5530;color:#fff;font:600 0.95rem Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(44,85,48,.16);';
-            button.addEventListener('click',()=>{
-                cataloguePageLimits.set(sectionId,Math.min(matchingCards.length,limit+CATALOGUE_PAGE_SIZE));
-                applyFilters(sectionId);
-            });
-            more.appendChild(button);
-            const remaining=document.createElement('span');
-            remaining.textContent='Zobrazených '+shown+' z '+matchingCards.length+' odrôd';
-            remaining.style.cssText='color:#718096;font-size:.85rem;';
-            more.appendChild(remaining);
-        } else {
-            more.hidden=true;
+        if(typeof grid.insertAdjacentElement==='function') {
+            let more=grid.parentElement?.querySelector('[data-catalogue-more="'+sectionId+'"]');
+            if(!more) {
+                more=document.createElement('div');
+                more.dataset.catalogueMore=sectionId;
+                more.className='catalogue-load-more';
+                more.style.cssText='display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 8px;';
+                grid.insertAdjacentElement('afterend',more);
+            }
+            more.replaceChildren();
+            more.hidden=false;
+            if(matchingCards.length>shown) {
+                const button=document.createElement('button');
+                button.type='button';
+                button.className='catalogue-load-more-button';
+                button.textContent='Načítať ďalšie odrody ('+Math.min(CATALOGUE_PAGE_SIZE,matchingCards.length-shown)+')';
+                button.style.cssText='border:0;border-radius:28px;padding:12px 25px;background:#2C5530;color:#fff;font:600 0.95rem Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(44,85,48,.16);';
+                button.addEventListener('click',()=>{
+                    cataloguePageLimits.set(sectionId,Math.min(matchingCards.length,limit+CATALOGUE_PAGE_SIZE));
+                    applyFilters(sectionId);
+                });
+                more.appendChild(button);
+                const remaining=document.createElement('span');
+                remaining.textContent='Zobrazených '+shown+' z '+matchingCards.length+' odrôd';
+                remaining.style.cssText='color:#718096;font-size:.85rem;';
+                more.appendChild(remaining);
+            } else {
+                more.hidden=true;
+            }
         }
         const counter=$('filterCount_' + sectionId);
         if(counter) counter.textContent='Zobrazených ' + shown + ' z ' + matchingCards.length + ' odrôd';
