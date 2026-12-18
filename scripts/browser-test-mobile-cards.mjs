@@ -190,6 +190,9 @@ try{
    addVarietyQuantityToForm(name,1);
    farmSettings.email='test@example.com';
    let prevented=false;
+   const form=document.getElementById('contactForm');
+   form.reportValidity=()=>true;
+   sendInquiry=function(){sessionStorage.setItem('herba_inquiry_pending_v1',String(Date.now()));};
    const accepted=handleFormSubmit({preventDefault(){prevented=true;}});
    return {accepted,prevented,pending:sessionStorage.getItem('herba_inquiry_pending_v1')};
  },cartNames[0]);
