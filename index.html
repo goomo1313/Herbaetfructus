@@ -1335,7 +1335,7 @@
                     </div>
 
                     <div class="form-group full-width">
-                        <button type="button" class="btn-submit" onclick="handleFormSubmit(event)">Odoslať nezáväzný dopyt</button>
+                        <button type="submit" class="btn-submit">Odoslať nezáväzný dopyt</button>
                     </div>
                 </div>
             </form>
@@ -2568,8 +2568,11 @@
         function updateFormAction() {
             const form = document.getElementById('contactForm');
             if (!form) return;
-            form.action = `https://formsubmit.co/${farmSettings.email}`;
-            // Potvrdenie je samostatný lokálny súbor; nevznikne 404 ani pri GitHub Pages v podpriečinku.
+            // Formulár sa odosiela výhradne cez handleFormSubmit (AJAX).
+            // Nenechávame nastavenú FormSubmit URL, aby natívne odoslanie
+            // nikdy nepresmerovalo návštevníka mimo stránky.
+            form.removeAttribute('action');
+            form.removeAttribute('method');
             const returnUrl = document.getElementById('formReturnUrl');
             if (returnUrl) returnUrl.value = new URL('./dakujeme.html', window.location.href).href;
         }
@@ -3882,6 +3885,11 @@
             }
             return false;
         }
+
+        // Jediná vstupná cesta odoslania: zachytíme submit skôr, než prehliadač
+        // môže vykonať natívnu navigáciu na externú službu.
+        const inquiryForm = document.getElementById('contactForm');
+        if (inquiryForm) inquiryForm.addEventListener('submit', handleFormSubmit);
 
         function showToast(message) {
             const toast = document.getElementById('toast');
