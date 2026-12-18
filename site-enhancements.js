@@ -10,6 +10,11 @@
     const compareNames = [];
     const previousSort = new Map();
     const previousGrid = new Map();
+    // Katalóg vykresľuje prvých 24 odrôd a ďalšie pridáva postupne.
+    // Limity sú oddelené podľa sekcie a pri zmene filtra sa vrátia na začiatok.
+    const cataloguePageLimits = new Map();
+    const catalogueFilterSignatures = new Map();
+    const CATALOGUE_PAGE_SIZE = 24;
     const collator = new Intl.Collator('sk', { sensitivity:'base', numeric:true });
     let focusBeforeOverlay = null;
     let dashboardLoadToken = 0;
@@ -323,7 +328,13 @@
         const growth=String($('growthChips_' + sectionId)?.dataset?.selectedGrowth
             || (typeof currentGrowth==='string' ? currentGrowth : 'all'))
             .trim().toLocaleLowerCase('sk');
+        const signature=JSON.stringify([query,availability,weight,sort,category,color,growth]);
+        if(catalogueFilterSignatures.get(sectionId)!==signature) {
+            catalogueFilterSignatures.set(sectionId,signature);
+            cataloguePageLimits.set(sectionId,CATALOGUE_PAGE_SIZE);
+        }
         let shown=0;
+        const matchingCards=[];
         for(const card of cards) {
             const stock=Number(card.dataset.stock)||0;
             const matchText=format(card.dataset.search).includes(query);
@@ -335,9 +346,8 @@
                 || (availability==='stock' && stock>0 && card.dataset.hidden!=='true')
                 || (availability==='out' && stock<=0)
                 || (availability==='photos' && card.dataset.hasPhoto==='true');
-            const match=matchText && matchType && matchColor && matchGrowth && matchWeight && matchAvailability;
-            card.style.display=match?'flex':'none';
-            if(match) shown++;
+            if(matchText && matchType && matchColor && matchGrowth && matchWeight && matchAvailability) matchingCards.push(card);
+            card.style.display='none';
         }
         // A newly rendered category has fresh cards even when the sort choice is unchanged.
         // Invalidate only that category's sort cache when its grid element is replaced.
@@ -366,8 +376,39 @@
             for(const card of cards) grid.appendChild(card);
             previousSort.set(sectionId,sort);
         }
+        const limit=cataloguePageLimits.get(sectionId)||CATALOGUE_PAGE_SIZE;
+        const visibleCards=matchingCards.slice(0,limit);
+        visibleCards.forEach(card=>{card.style.display='flex';});
+        shown=visibleCards.length;
+        let more=grid.parentElement?.querySelector('[data-catalogue-more="'+sectionId+'"]');
+        if(!more) {
+            more=document.createElement('div');
+            more.dataset.catalogueMore=sectionId;
+            more.className='catalogue-load-more';
+            more.style.cssText='display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 8px;';
+            grid.insertAdjacentElement('afterend',more);
+        }
+        more.replaceChildren();
+        if(matchingCards.length>shown) {
+            const button=document.createElement('button');
+            button.type='button';
+            button.className='catalogue-load-more-button';
+            button.textContent='Načítať ďalšie odrody ('+Math.min(CATALOGUE_PAGE_SIZE,matchingCards.length-shown)+')';
+            button.style.cssText='border:0;border-radius:28px;padding:12px 25px;background:#2C5530;color:#fff;font:600 0.95rem Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(44,85,48,.16);';
+            button.addEventListener('click',()=>{
+                cataloguePageLimits.set(sectionId,Math.min(matchingCards.length,limit+CATALOGUE_PAGE_SIZE));
+                applyFilters(sectionId);
+            });
+            more.appendChild(button);
+            const remaining=document.createElement('span');
+            remaining.textContent='Zobrazených '+shown+' z '+matchingCards.length+' odrôd';
+            remaining.style.cssText='color:#718096;font-size:.85rem;';
+            more.appendChild(remaining);
+        } else {
+            more.hidden=true;
+        }
         const counter=$('filterCount_' + sectionId);
-        if(counter) counter.textContent='Zobrazených ' + shown + ' z ' + cards.length + ' odrôd';
+        if(counter) counter.textContent='Zobrazených ' + shown + ' z ' + matchingCards.length + ' odrôd';
     }
     function updateCompareButton(button, name) {
         const chosen=compareNames.includes(name);
