@@ -3849,15 +3849,16 @@
                 submitButton.textContent = 'Odosielam dopyt…';
             }
 
+            const controller = new AbortController();
+            const requestTimeout = setTimeout(() => controller.abort(), 15000);
             try {
-                const payload = Object.fromEntries(new FormData(form).entries());
-                const response = await fetch('https://formsubmit.co/ajax/' + recipientEmail, {
+                // FormSubmit AJAX endpoint očakáva štandardné multipart/form-data.
+                // Content-Type nechávame prehliadaču, aby doplnil správny boundary.
+                const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(recipientEmail), {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form),
+                    signal: controller.signal
                 });
 
                 let result;
@@ -3867,7 +3868,6 @@
                     throw new Error('Služba na odosielanie e-mailov vrátila nečitateľnú odpoveď. Skús to neskôr.');
                 }
 
-                // FormSubmit vracia success ako text "true"/"false", nie boolean.
                 if (!response.ok || String(result.success) !== 'true') {
                     throw new Error(result.message || 'Dopyt sa nepodarilo odoslať.');
                 }
@@ -3877,11 +3877,16 @@
                 window.location.href = returnUrl || new URL('./dakujeme.html', window.location.href).href;
             } catch (error) {
                 console.error('Odoslanie dopytu zlyhalo:', error);
-                alert('Dopyt sa nepodarilo odoslať. ' + (error.message || 'Skontroluj internetové pripojenie a skús to znova.'));
+                const message = error && error.name === 'AbortError'
+                    ? 'Služba neodpovedala do 15 sekúnd. Skontroluj internetové pripojenie a skús to znova.'
+                    : (error.message || 'Skontroluj internetové pripojenie a skús to znova.');
+                alert('Dopyt sa nepodarilo odoslať. ' + message);
                 if (submitButton) {
                     submitButton.disabled = false;
                     submitButton.textContent = 'Odoslať nezáväzný dopyt';
                 }
+            } finally {
+                clearTimeout(requestTimeout);
             }
             return false;
         }
