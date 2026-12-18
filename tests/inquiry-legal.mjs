@@ -70,7 +70,7 @@ test('simple inquiry requests only minimal personal data and no early payment', 
     assert.match(html, /<input type="email" id="email" name="email" required/);
     assert.match(html, /<input type="text" id="meno" name="meno" required/);
     assert.match(html, /Odoslať nezáväzný dopyt/);
-    assert.match(html, /Údaje sa prenášajú cez službu FormSubmit/);
+    assert.match(html, /Dopyt sa bezpečne uloží v databáze projektu Supabase/);\n    assert.match(html, /službu Resend/);
 });
 
 test('cart quantity and deletion update the selected list and hidden form field', () => {
@@ -115,7 +115,7 @@ test('osobný pestovateľský projekt používa konzistentné pomenovanie a SEO'
     assert.doesNotMatch(html, /RODINNÁ SEMENNÁ FARMA|rodinná semenná farma/i);
 });
 
-test('after submitting, FormSubmit redirects to a real non-binding confirmation page', () => {
+test('after submitting, the Supabase endpoint redirects to a real non-binding confirmation page', () => {
     assert.match(html, /new URL\('\.\/dakujeme\.html', window\.location\.href\)\.href/);
     assert.match(confirmation, /<title>Ďakujeme za dopyt \| Herba et Fructus<\/title>/);
     assert.match(confirmation, /nejde|nie|Nezáväzný|nezáväzný/);
