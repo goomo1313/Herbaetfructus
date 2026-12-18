@@ -64,6 +64,9 @@ test('the initial story section remains available with editable content', () => 
 test('order rejects empty selections and quantities above stock', () => {
     const { context, document, alerts } = makeSite();
     runInContext("farmSettings.email = 'seller@example.com'", context);
+    const fakeForm = { reportValidity() { return true; }, querySelector() { return { disabled: false }; } };
+    document.getElementById = id => id === 'contactForm' ? fakeForm : null;
+    runInContext("sendInquiry = function() {};", context);
     const submit = runInContext('handleFormSubmit', context);
     const emptyEvent = { prevented: false, preventDefault() { this.prevented = true; } };
     assert.equal(submit(emptyEvent), false);
