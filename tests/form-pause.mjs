@@ -17,7 +17,11 @@ function environment() {
             textContent: '', style: {}, disabled: false, attrs: {},
             setAttribute(name, value) { this.attrs[name] = value; }
         },
-        submit: { disabled: false }
+        submit: { disabled: false },
+        contactForm: {
+            reportValidity() { return true; },
+            querySelector() { return controls.submit; }
+        }
     };
     const document = {
         addEventListener() {},
