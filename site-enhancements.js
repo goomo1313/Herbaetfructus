@@ -389,6 +389,7 @@
             grid.insertAdjacentElement('afterend',more);
         }
         more.replaceChildren();
+        more.hidden=false;
         if(matchingCards.length>shown) {
             const button=document.createElement('button');
             button.type='button';
