@@ -3857,9 +3857,9 @@
             let requestTimeout = null;
             try {
                 const config = window.HERBA_CONFIG || {};
-                const supabaseUrl = String(config.supabaseUrl || '').replace(/\\/$/, '');
+                const supabaseUrl = String(config.supabaseUrl || '').replace(/\/+$/, '');
                 const publishableKey = String(config.supabaseAnonKey || '').trim();
-                if (!/^https:\\/\\//i.test(supabaseUrl) || !publishableKey) {
+                if (!supabaseUrl.startsWith('https://') || !publishableKey) {
                     throw new Error('Spojenie s bezpečným formulárovým serverom nie je nakonfigurované.');
                 }
 
