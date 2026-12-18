@@ -128,14 +128,14 @@ test('ďakovná stránka nemaže výber pri priamom otvorení ani pri starom pot
  assert.equal(session.has('herba_inquiry_pending_v1'),false);
 });
 
-test('pretrvávanie výberu je nezávislé od Supabase a nenahrádza FormSubmit serverovú validáciu',()=>{
+test('pretrvávanie výberu je nezávislé od Supabase a formulár používa vlastnú serverovú validáciu',()=>{
  assert.match(page,/savedCartStorageKey = 'herba_cart_v1'/);
  assert.match(page,/localStorage\.setItem\(savedCartStorageKey/);
  assert.match(page,/await loadCloudContent\(\);[\s\S]*restoreSavedSelection\(\);[\s\S]*restoreMarkerCart\(\)/);
  assert.match(page,/id="clearSavedCartButton"/);
  assert.match(page, /id="contactForm"/);
- assert.match(page, /formsubmit\.co\/ajax\//);
+ assert.match(page, /functions\/v1\/submit-inquiry/);
  assert.match(page, /Content-Type': 'application\/json'/);
- assert.match(page,/https:\/\/formsubmit\.co/);
+ assert.doesNotMatch(page,/formsubmit\.co/i);
  assert.match(thanks,/meta name="robots" content="noindex,follow"/);
 });
