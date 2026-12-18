@@ -1328,7 +1328,7 @@
                     <div class="form-group full-width">
                         <div class="order-data-notice">
                             <strong>Ochrana údajov:</strong> na odpoveď na dopyt používame meno, e-mail, výber odrôd a obsah tvojej správy.
-                            Údaje sa prenášajú cez službu FormSubmit do e-mailovej schránky správcu projektu.
+                            Dopyt sa bezpečne uloží v databáze projektu Supabase a e-mailové upozornenie sa odošle správcovi cez službu Resend.
                             Nežiadame doručovaciu adresu ani platobné údaje. Dopyt nepoužívame na automatické odosielanie marketingu.
                             <button type="button" onclick="switchSection('podmienky')">Viac o spracovaní údajov a dopytoch</button>.
                         </div>
@@ -2568,9 +2568,8 @@
         function updateFormAction() {
             const form = document.getElementById('contactForm');
             if (!form) return;
-            // Formulár sa odosiela výhradne cez handleFormSubmit (AJAX).
-            // Nenechávame nastavenú FormSubmit URL, aby natívne odoslanie
-            // nikdy nepresmerovalo návštevníka mimo stránky.
+            // Formulár sa odosiela výhradne cez serverový endpoint Supabase.
+            // Natívne odoslanie je vypnuté, aby stránka neopustila formulár.
             form.removeAttribute('action');
             form.removeAttribute('method');
             const returnUrl = document.getElementById('formReturnUrl');
@@ -3786,7 +3785,7 @@
         }
 
         function handleFormSubmit(event) {
-            // Zrušíme natívne odoslanie vždy; platný formulár spracuje sendInquiry().
+            // Zrušíme natívne odoslanie vždy; platný formulár spracuje serverový endpoint.
             if (event) {
                 event.preventDefault();
                 event.stopPropagation?.();
@@ -3919,7 +3918,7 @@
             }
         }
         // Jediná vstupná cesta odoslania: zachytíme submit skôr, než prehliadač
-        // môže vykonať natívnu navigáciu na externú službu.
+        // môže vykonať natívnu navigáciu mimo stránky.
         const inquiryForm = document.getElementById('contactForm');
         if (inquiryForm) inquiryForm.addEventListener('submit', handleFormSubmit);
 
