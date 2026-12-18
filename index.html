@@ -3351,7 +3351,7 @@
                 });
                 const markerButton = card.querySelector('.marker-3d-card');
                 if (markerButton) markerButton.addEventListener('click', event => {
-                    event.stopPropagation();
+                    event.stopPropagation?.();
                     openMarkerGeneratorForVariety(t.name);
                 });
                 const selectButton = card.querySelector('.btn-select');
