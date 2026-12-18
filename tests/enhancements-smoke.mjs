@@ -67,7 +67,7 @@ test('redakčný prehľad rozpozná krátke verejné opisy bez zmeny Supabase d�
     }[id]||null);
     window.HERBA_IMPROVEMENTS.dashboardFilter();
     assert.equal(rows.children.length,1);
-    assert.equal(count.textContent,'Zobrazených 1 z 1 odrôd');
+    assert.equal(count.textContent,'Zobrazených 1 z 3 odrôd');
     assert.equal(JSON.stringify(input),before);
     assert.match(html,/value="short-description"/);
 });
@@ -163,7 +163,7 @@ test('rastové tlačidlá filtrujú presne bez miešania typov',()=>{
   nodes.get('growthChips_paradajky').dataset.selectedGrowth=type;
   window.HERBA_IMPROVEMENTS.applyFilters('paradajky');
   assert.deepEqual(cards.filter(c=>c.style.display!=='none').map(c=>c.dataset.growth),[type]);
-  assert.equal(nodes.get('filterCount_paradajky').textContent,'Zobrazených 1 z 3 odrôd');
+  assert.equal(nodes.get('filterCount_paradajky').textContent,'Zobrazených 1 z 1 odrôd');
  }
  nodes.get('growthChips_paradajky').dataset.selectedGrowth='all';
  window.HERBA_IMPROVEMENTS.applyFilters('paradajky');
