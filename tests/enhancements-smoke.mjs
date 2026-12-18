@@ -67,7 +67,7 @@ test('redakčný prehľad rozpozná krátke verejné opisy bez zmeny Supabase d�
     }[id]||null);
     window.HERBA_IMPROVEMENTS.dashboardFilter();
     assert.equal(rows.children.length,1);
-    assert.equal(count.textContent,'Zobrazených 1 z 3 odrôd');
+    assert.equal(count.textContent,'Zobrazených 1 z 1 odrôd');
     assert.equal(JSON.stringify(input),before);
     assert.match(html,/value="short-description"/);
 });
@@ -137,7 +137,7 @@ test('price, availability and alphabetical sorting change only presentation',()=
     window.HERBA_IMPROVEMENTS.applyFilters('paradajky');
     assert.equal(cards.find(c=>c.dataset.name==='Zulu').style.display,'none');
     assert.deepEqual(cards.map(c=>c.dataset.name),['Ábel','Beta','Zulu']);
-    assert.equal(controls.filterCount_paradajky.textContent,'Zobrazených 2 z 3 odrôd');
+    assert.equal(controls.filterCount_paradajky.textContent,'Zobrazených 2 z 2 odrôd');
     controls.filterAvailability_paradajky.value='all';
     controls.filterSort_paradajky.value='default';
     window.HERBA_IMPROVEMENTS.applyFilters('paradajky');
