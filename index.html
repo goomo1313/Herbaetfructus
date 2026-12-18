@@ -1270,7 +1270,7 @@
                 <div class="order-step"><strong>3. Nezáväzný dopyt</strong>Pošlite otázku; nejde o potvrdenú objednávku.</div>
             </div>
             
-            <form id="contactForm" method="POST" onsubmit="handleFormSubmit(event)">
+            <form id="contactForm" method="POST">
                 <input type="text" name="_honey" style="display:none">
                 <input type="hidden" name="_subject" value="Nový nezáväzný dopyt – Herba et Fructus">
                 <input type="hidden" name="_template" value="table">
@@ -1335,7 +1335,7 @@
                     </div>
 
                     <div class="form-group full-width">
-                        <button type="submit" class="btn-submit">Odoslať nezáväzný dopyt</button>
+                        <button type="button" class="btn-submit" onclick="handleFormSubmit(event)">Odoslať nezáväzný dopyt</button>
                     </div>
                 </div>
             </form>
