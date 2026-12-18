@@ -3783,17 +3783,28 @@
         }
 
         function handleFormSubmit(event) {
+            // Odoslanie riadime explicitne, aby sa formulár nespoliehal na implicitné
+            // správanie inline onsubmit v mobilných prehliadačoch.
+            event.preventDefault();
+            const form = document.getElementById('contactForm');
+            if (!form) return false;
+
             if (isOrderFormPaused()) {
-                event.preventDefault();
                 alert('Formulár je momentálne pozastavený. Nezáväzné dopyty teraz neprijímame.');
                 return false;
             }
+            if (!form.reportValidity()) return false;
+
             const recipientEmail = String(farmSettings.email || '').trim();
             if (!recipientEmail || recipientEmail === 'tvojemail@priklad.sk') {
-                event.preventDefault();
                 alert('Formulár ešte nemá nastavený cieľový e-mail. Správca ho musí nastaviť v administrácii cez tlačidlo „E-mail“.');
                 return false;
             }
+
+            // Ak sa nastavenie adresy ešte nestihlo premietnuť do formulára,
+            // doplníme cieľ priamo pred odoslaním.
+            form.action = 'https://formsubmit.co/' + encodeURIComponent(recipientEmail);
+
             const selectorItems = document.querySelectorAll('#formTomatoSelector .selector-item');
             const problems = [];
             let selectedVarieties = 0;
@@ -3803,7 +3814,7 @@
                 if (!cb || !cb.checked) return;
                 selectedVarieties++;
                 const qtyInput = item.querySelector('.form-qty-input');
-                const orderedQty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+                const orderedQty = Math.max(1, parseInt(qtyInput?.value, 10) || 1);
                 const variety = varietyDatabase.find(v => v.name === cb.value);
                 const available = variety && Number.isFinite(Number(variety.stock)) ? Number(variety.stock) : 0;
                 if (!variety || available < orderedQty) {
@@ -3812,20 +3823,24 @@
             });
 
             if (selectedVarieties === 0) {
-                event.preventDefault();
-                alert('Vyber aspoň jednu odrodu semien pred odoslaním objednávky.');
+                alert('Vyber aspoň jednu odrodu semien pred odoslaním dopytu.');
                 return false;
             }
             if (problems.length) {
-                event.preventDefault();
                 alert('Niektoré vybrané odrody už nemajú dostatočný sklad:\n\n' + problems.join('\n') + '\n\nUpravte výber a odošlite formulár znova.');
                 return false;
             }
-            // Len platný dopyt označíme v tejto karte ako odosielaný. Výber vymaže
-            // ďakovná stránka až po návrate zo služby FormSubmit, nie pred odoslaním.
+
             try { sessionStorage.setItem('herba_inquiry_pending_v1', String(Date.now())); } catch (_) {}
-            // Ide iba o nezáväzný dopyt. Sklad sa upravuje až po ručnom potvrdení objednávky správcom.
-            return true;
+            const submitButton = form.querySelector('button[type="submit"]');
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = 'Odosielam dopyt…';
+            }
+
+            // Natívne odoslanie obíde opätovné spustenie onsubmit handlera.
+            HTMLFormElement.prototype.submit.call(form);
+            return false;
         }
 
         function showToast(message) {
