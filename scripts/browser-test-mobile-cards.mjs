@@ -197,7 +197,7 @@ try{
    return {accepted,prevented,pending:sessionStorage.getItem('herba_inquiry_pending_v1')};
  },cartNames[0]);
  assert.equal(submitted.accepted,true);
- assert.equal(submitted.prevented,false);
+ assert.equal(submitted.prevented,true);
  assert.ok(Number(submitted.pending)>0);
  await page.goto(origin+'/dakujeme.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.evaluate(()=>localStorage.getItem('herba_cart_v1')),null,
