@@ -31,7 +31,13 @@ function environment() {
     addEventListener(){},
     querySelectorAll(sel){if(sel==='#formTomatoSelector .selector-item')return rows;if(sel==='.variety-card')return [];return [];},
     querySelector(){return null;},
-    getElementById(id){return id==='clearSavedCartButton'?clear:null;},
+    getElementById(id){
+      if(id==='clearSavedCartButton')return clear;
+      if(id==='contactForm')return {reportValidity(){return true;},querySelector(){return {disabled:false};}};
+      if(id==='orderSummary')return {value:''};
+      if(id==='cartSummaryContent')return {innerText:'Ildi × 1'};
+      return null;
+    },
     body:{classList:{contains(){return false;}}}
  };
  const ctx=createContext({
@@ -102,6 +108,7 @@ test('neplatný alebo pozastavený formulár nedáva súhlas na zmazanie košík
  assert.equal(canceled,true);
  assert.equal(session.has('herba_inquiry_pending_v1'),false);
  runInContext('farmSettings.orderFormPaused=false',ctx);
+ runInContext("sendInquiry=function(){sessionStorage.setItem('herba_inquiry_pending_v1',String(Date.now()));}",ctx);
  assert.equal(submit({preventDefault(){}}),true);
  assert.ok(Number(session.get('herba_inquiry_pending_v1'))>0);
 });
@@ -126,7 +133,9 @@ test('pretrvávanie výberu je nezávislé od Supabase a nenahrádza FormSubmit 
  assert.match(page,/localStorage\.setItem\(savedCartStorageKey/);
  assert.match(page,/await loadCloudContent\(\);[\s\S]*restoreSavedSelection\(\);[\s\S]*restoreMarkerCart\(\)/);
  assert.match(page,/id="clearSavedCartButton"/);
- assert.match(page,/id="contactForm" method="POST" onsubmit="handleFormSubmit\(event\)"/);
+ assert.match(page, /id="contactForm"/);
+ assert.match(page, /formsubmit\.co\/ajax\//);
+ assert.match(page, /Content-Type': 'application\/json'/);
  assert.match(page,/https:\/\/formsubmit\.co/);
  assert.match(thanks,/meta name="robots" content="noindex,follow"/);
 });
