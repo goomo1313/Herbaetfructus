@@ -70,7 +70,8 @@ test('simple inquiry requests only minimal personal data and no early payment', 
     assert.match(html, /<input type="email" id="email" name="email" required/);
     assert.match(html, /<input type="text" id="meno" name="meno" required/);
     assert.match(html, /Odoslať nezáväzný dopyt/);
-    assert.match(html, /Dopyt sa bezpečne uloží v databáze projektu Supabase/);\n    assert.match(html, /službu Resend/);
+    assert.match(html, /Dopyt sa bezpečne uloží v databáze projektu Supabase/);
+    assert.match(html, /službu Resend/);
 });
 
 test('cart quantity and deletion update the selected list and hidden form field', () => {
