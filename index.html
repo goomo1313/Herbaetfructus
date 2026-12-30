@@ -742,7 +742,15 @@
 
 
         /* Kompaktný dopyt: viditeľný výber, nenápadná voliteľná úprava. */
-        .order-selection-help { font-size:.93rem; line-height:1.7; color:#48604f; margin:0 0 13px; }
+        .order-selection-help { font-size:.88rem; line-height:1.5; color:#48604f; margin:0 0 5px; }
+        .order-extra-details { border:1px solid #dce7d9; border-radius:10px; background:#fbfdfb; }
+        .order-extra-details summary { padding:13px 15px; cursor:pointer; color:#355b3d; font-size:.91rem; font-weight:650; }
+        .order-extra-details[open] summary { border-bottom:1px solid #e1e9df; }
+        .order-extra-details .order-extra-content { padding:12px 15px; color:#526456; font-size:.86rem; line-height:1.65; }
+        .order-extra-content p { margin:0 0 8px; }
+        .order-extra-content p:last-child { margin-bottom:0; }
+        .order-compact-intro { margin:0 0 1.1rem; color:var(--text-muted); font-size:.96rem; line-height:1.55; }
+        .saved-cart-controls { font-size:.78rem; color:var(--text-muted); }
         .order-selection-help button, .order-data-notice button {
             border:none; background:none; color:#246540; text-decoration:underline;
             text-underline-offset:3px; padding:0; font:inherit; font-weight:700; cursor:pointer;
@@ -1263,12 +1271,7 @@
             <div class="section-header" style="border:none; margin-bottom: 0;">
                 <h2>Nezáväzný dopyt o zberateľské semená</h2>
             </div>
-            <p class="description" style="margin-bottom: 1.5rem;">Vyberte si odrody v katalógu a pošlite otázku na ich dostupnosť. Formulár slúži iba na nezáväzný dopyt, bez platby a rezervácie. Možnosti poskytnutia osiva sa riešia individuálne v súlade s platnými pravidlami.</p>
-            <div class="order-steps" aria-label="Postup objednávky">
-                <div class="order-step"><strong>1. Výber odrôd</strong>Vyberte odrody a počet balení.</div>
-                <div class="order-step"><strong>2. Kontaktné údaje</strong>Vyplňte údaje potrebné na odpoveď.</div>
-                <div class="order-step"><strong>3. Nezáväzný dopyt</strong>Pošlite otázku; nejde o potvrdenú objednávku.</div>
-            </div>
+            <p class="order-compact-intro">Vyplňte kontaktné údaje, skontrolujte svoj výber a odošlite nám dopyt.</p>
             
             <form id="contactForm" method="POST">
                 <input type="text" name="_honey" style="display:none">
@@ -1290,8 +1293,8 @@
 
                     <div class="form-group full-width">
                         <p class="order-selection-help">
-                            Odrody a počet balení si vyberáš priamo v katalógu. Tu už iba skontroluj výber.
-                            <button type="button" onclick="switchSection('paradajky')">Vrátiť sa do katalógu paradajok</button>
+                            Výber odrôd a počet balení môžete kedykoľvek upraviť v katalógu.
+                            <button type="button" onclick="switchSection('paradajky')">Otvoriť katalóg odrôd</button>
                         </p>
                     </div>
 
@@ -1301,7 +1304,7 @@
                             <h3>🌱 Váš výber zberateľských odrôd</h3>
                             <div id="cartSummaryContent" aria-live="polite" style="color: var(--text-muted); font-size: 0.9rem;">Zatiaľ nemáte vybrané žiadne položky.</div>
                             <div class="saved-cart-controls">
-                                <span id="savedCartStatus" aria-live="polite">Výber uchovávame len v tomto prehliadači, ak to jeho nastavenia umožňujú. Meno ani e-mail sa sem neukladajú.</span>
+                                <span id="savedCartStatus" aria-live="polite">Výber sa uchováva iba v tomto prehliadači. Kontaktné údaje sa tu neukladajú.</span>
                                 <button type="button" id="clearSavedCartButton" onclick="clearSavedSelection()" hidden>Vymazať celý výber</button>
                             </div>
                             <button type="button" id="selectedMarkersButton" class="selected-markers-btn" onclick="openMarkerGeneratorForSelection()" hidden>🖨️ Vytvoriť 3D štítky k výberu</button>
@@ -1317,21 +1320,24 @@
                     </div>
 
                     <div class="form-group full-width">
-                        <p class="order-safety-note"><strong>Nezáväzný dopyt, nie nákup:</strong> vyplnením formulára nevzniká povinnosť platiť, nedochádza k rezervácii zásob ani k dohode o odoslaní semien. Informácie o prípadnej dostupnosti a ďalšom postupe sa riešia individuálne, s ohľadom na platné pravidlá pre osivo.</p>
+                        <details class="order-extra-details">
+                            <summary>Čo znamená nezáväzný dopyt?</summary>
+                            <div class="order-extra-content"><p>Odoslaním formulára nevzniká povinnosť platiť, rezervácia zásob ani dohoda o odoslaní semien.</p><p>Dostupnosť a prípadné ďalšie možnosti sa riešia individuálne a v súlade s platnými pravidlami pre osivo.</p></div>
+                        </details>
                     </div>
 
                     <div class="form-group full-width">
-                        <label for="sprava">Správa / Doplňujúce informácie</label>
-                        <textarea id="sprava" name="sprava" rows="4" placeholder="Voliteľná otázka k odrodám, pôvodu semien alebo dostupnosti…"></textarea>
+                        <details class="order-extra-details">
+                            <summary>Pridať správu alebo otázku (nepovinné)</summary>
+                            <div class="order-extra-content"><label for="sprava">Vaša správa</label><textarea id="sprava" name="sprava" rows="3" placeholder="Napíšte nám otázku k odrodám alebo dostupnosti…"></textarea></div>
+                        </details>
                     </div>
 
                     <div class="form-group full-width">
-                        <div class="order-data-notice">
-                            <strong>Ochrana údajov:</strong> na odpoveď na dopyt používame meno, e-mail, výber odrôd a obsah tvojej správy.
-                            Dopyt sa bezpečne uloží v databáze projektu Supabase a e-mailové upozornenie sa odošle správcovi cez službu Resend.
-                            Nežiadame doručovaciu adresu ani platobné údaje. Dopyt nepoužívame na automatické odosielanie marketingu.
-                            <button type="button" onclick="switchSection('podmienky')">Viac o spracovaní údajov a dopytoch</button>.
-                        </div>
+                        <details class="order-extra-details">
+                            <summary>Ochrana osobných údajov a ďalšie informácie</summary>
+                            <div class="order-extra-content"><p>Na vybavenie dopytu používame meno, e-mail, vybrané odrody a prípadnú správu. Dopyt sa uloží v databáze projektu a správcovi príde e-mailové upozornenie. Údaje nepoužívame na automatické marketingové správy.</p><p><button type="button" onclick="switchSection('podmienky')">Prečítať úplné informácie o dopytoch a spracovaní údajov</button></p></div>
+                        </details>
                     </div>
 
                     <div class="form-group full-width">
