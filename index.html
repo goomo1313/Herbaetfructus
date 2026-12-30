@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semená paradajok a odrody | Herba et Fructus</title>
+    <title>Semená paradajok – zberateľské odrody | Herba et Fructus</title>
     
     <!-- SEO a Open Graph Meta Tagy pre sociálne siete -->
-    <meta name="description" content="Herba et Fructus: zberateľské semená paradajok, fotografie a vlastnosti tradičných aj netradičných odrôd. Prezrite si katalóg a pošlite nezáväzný dopyt.">
-    <meta property="og:title" content="Semená paradajok a odrody | Herba et Fructus">
-    <meta property="og:description" content="Herba et Fructus: zberateľské semená paradajok, fotografie a vlastnosti tradičných aj netradičných odrôd. Prezrite si katalóg a pošlite nezáväzný dopyt.">
+    <meta name="description" content="Objavujte zberateľské semená paradajok v katalógu Herba et Fructus. Fotografie, opisy a vlastnosti odrôd, pestovateľské rady a nezáväzný dopyt.">
+    <meta property="og:title" content="Semená paradajok – zberateľské odrody | Herba et Fructus">
+    <meta property="og:description" content="Objavujte zberateľské semená paradajok v katalógu Herba et Fructus. Fotografie, opisy a vlastnosti odrôd, pestovateľské rady a nezáväzný dopyt.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Herba et Fructus">
     <meta property="og:url" content="https://herbaetfructus.sk/">
@@ -17,6 +17,18 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#2C5530">
     <link rel="canonical" href="https://herbaetfructus.sk/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Herba et Fructus",
+      "alternateName": "Rodinná semenná farma",
+      "url": "https://herbaetfructus.sk/",
+      "inLanguage": "sk",
+      "description": "Katalóg zberateľských odrôd paradajok, pestovateľské informácie a rodinný projekt Herba et Fructus."
+    }
+    </script>
+
 
     <!-- Moderné Google Fonty -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1095,7 +1107,7 @@
                 </svg>
                 <div style="display: flex; flex-direction: column;">
                     <span style="font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; color: var(--primary-color); line-height: 1.1;">Herba et Fructus</span>
-                    <span style="font-family: 'Poppins', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 1.5px; color: var(--accent-color); margin-top: 2px;">OSOBNÝ PROJEKT</span>
+                    <span style="font-family: 'Poppins', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 1.1px; color: var(--accent-color); margin-top: 2px;">RODINNÁ SEMENNÁ FARMA</span>
                 </div>
             </a>
             <ul class="nav-links" id="mainNavLinks"></ul>
@@ -1103,19 +1115,28 @@
     </header>
 
     <div class="hero" id="homeHero">
-        <h1 id="heroTitle">Herba et Fructus</h1>
-        <p id="heroDesc">Herba et Fructus je osobný projekt venovaný pestovaniu, uchovávaniu a dokumentovaniu rozmanitých odrôd paradajok a ďalších rastlín. Delíme sa o skúsenosti z našej záhrady.</p>
-        <p class="hero-seo-intro">Spoznajte zberateľské semená paradajok, fotografie a vlastnosti rôznych odrôd. Katalóg paradajok umožňuje vybrať si odrody a poslať nezáväzný dopyt.</p>
-        <div class="hero-links" aria-label="Kam sa pozrieť ďalej">
-            <button type="button" onclick="switchSection('paradajky')">Prezrieť odrody paradajok</button>
-            <button type="button" onclick="switchSection('blog')">Pestovateľské články</button>
-            <button type="button" onclick="switchSection('kalendar')">Pestovateľský kalendár</button>
-            <a id="heroGeneratorLink" class="hero-generator-link" href="/3d/" hidden>🖨️ Bezplatný generátor 3D štítkov na rastliny</a>
-        </div>
-        <div class="hero-advantages" aria-label="O našom katalógu">
-            <span>Zberateľské odrody a ich opisy</span>
-            <span>Praktické návody</span>
-            <span>Nezáväzný dopyt po semenách</span>
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <p class="hero-kicker">Rodinná semenná farma</p>
+                <h1 id="heroTitle">Zberateľské semená paradajok</h1>
+                <p id="heroDesc">Objavujte rozmanitosť paradajok – od tradičných odrôd až po netradičné farby, tvary a strapce. Každá odroda má svoj charakter a miesto v našej pestovateľskej zbierke.</p>
+                <p class="hero-seo-intro">V katalógu môžete odrody vyhľadávať a porovnávať podľa ich vlastností. Pri dostupných položkách nájdete fotografie a informácie, ktoré vám pomôžu pri výbere.</p>
+                <div class="hero-links" aria-label="Kam sa pozrieť ďalej">
+                    <button type="button" onclick="switchSection('paradajky')">Prezrieť katalóg odrôd</button>
+                    <button type="button" onclick="switchSection('blog')">Pestovateľské články</button>
+                    <button type="button" onclick="switchSection('kalendar')">Pestovateľský kalendár</button>
+                    <a id="heroGeneratorLink" class="hero-generator-link" href="/3d/" hidden>🖨️ Bezplatný generátor 3D štítkov na rastliny</a>
+                </div>
+                <div class="hero-advantages" aria-label="Čo nájdete na webe">
+                    <span>Databáza odrôd a ich vlastností</span>
+                    <span>Fotografie z pestovania</span>
+                    <span>Nezáväzný dopyt po semenách</span>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="/assets/nas-pribeh-paradajky.jpg" alt="Pestrá úroda paradajok z pestovateľskej zbierky Herba et Fructus" width="900" height="700" fetchpriority="high" decoding="async">
+                <p>Rozmanitosť odrôd, ktorú spoznávame v našej záhrade.</p>
+            </div>
         </div>
     </div>
 
@@ -3064,7 +3085,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="enhanced-filters" role="group" aria-label="Rozšírené filtrovanie odrôd">
+                        <details class="advanced-filter-details">
+                            <summary>Ďalšie možnosti filtrovania a zoradenia</summary>
+                            <div class="enhanced-filters" role="group" aria-label="Rozšírené filtrovanie odrôd">
                             <label>Dostupnosť
                                 <select id="filterAvailability_${sec.id}" onchange="applyFilters('${sec.id}')">
                                     <option value="all">Všetky odrody</option>
@@ -3091,7 +3114,8 @@
                                     <option value="weight-desc">Hmotnosť: najväčšia</option>
                                 </select>
                             </label>
-                        </div>
+                            </div>
+                        </details>
                         <p class="enhanced-filter-counter" id="filterCount_${sec.id}" role="status" aria-live="polite"></p>
                         <div class="category-info-box" id="categoryInfoBox_${sec.id}"></div>
                         <div class="variety-grid" data-section-grid="${sec.id}"></div>
