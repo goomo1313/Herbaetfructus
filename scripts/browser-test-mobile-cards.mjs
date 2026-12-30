@@ -39,9 +39,24 @@ try{
  }));
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>typeof window.switchSection==='function',{timeout:35000});
+ const hero=page.locator('#homeHero');
+ await hero.waitFor({state:'visible'});
+ assert.equal((await hero.locator('h1').innerText()).trim(),'Zberateľské semená paradajok');
+ const heroImage=await hero.locator('.hero-media img').evaluate(img=>({loaded:img.complete&&img.naturalWidth>0,width:img.getBoundingClientRect().width,right:img.getBoundingClientRect().right}));
+ assert.ok(heroImage.loaded,'Homepage hero photo did not load.');
+ assert.ok(heroImage.right<=390,'Homepage hero image overflows the 390px viewport: '+JSON.stringify(heroImage));
+ console.log('Homepage hero: headline, real photo and 390px mobile layout verified.');
  await page.evaluate(()=>window.switchSection('paradajky'));
  const grid=page.locator('[data-section-grid="paradajky"]');
  await grid.locator('.variety-card').first().waitFor({state:'visible',timeout:35000});
+ const advancedFilters=page.locator('.advanced-filter-details').first();
+ assert.equal(await advancedFilters.count(),1,'Advanced filters disclosure is missing.');
+ assert.equal(await advancedFilters.locator('.enhanced-filters').isVisible(),false,'Advanced filters should start collapsed.');
+ await advancedFilters.locator('summary').click();
+ assert.equal(await advancedFilters.locator('.enhanced-filters').isVisible(),true,'Advanced filters did not expand.');
+ await advancedFilters.locator('summary').click();
+ assert.equal(await advancedFilters.locator('.enhanced-filters').isVisible(),false,'Advanced filters did not collapse.');
+ console.log('Catalogue: primary filters stay visible and advanced filters expand/collapse correctly.');
 
  async function verifyNavAlignment(width) {
   const measurements=await page.evaluate(()=>{
@@ -279,7 +294,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#enhancedDashboardCount')?.textContent==='Zobrazených 1 z 1 odrôd');
  assert.ok(await page.locator('#enhancedDashboardRows').getByText('Rozpracovaná skúšobná odroda').isVisible());
  assert.equal(await page.locator('#enhancedDashboardRows tr').count(),1);
- await page.locator('#enhancedDashboardRows tr button').click();
+ await page.locator('#enhancedDashboardRows tr').getByRole('button',{name:/Upraviť/}).click();
  assert.deepEqual(await page.evaluate(()=>window.__draftEdits),['test-draft-001']);
  assert.equal(await page.locator('#enhancedDashboardOverlay').getAttribute('aria-hidden'),'true');
  assert.equal(await page.evaluate(()=>window.HERBA_IMPROVEMENTS.dashboardOpen()),true);
