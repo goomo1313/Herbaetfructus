@@ -245,3 +245,19 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible,
     .filter-row { gap: 7px; }
     .chip { min-height: 40px; padding: 8px 11px; }
 }
+
+
+/* Oprava úvodnej fotografie: zachovať jej skutočný pomer strán bez deformácie. */
+.hero-media img {
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+}
+@media (max-width: 760px) {
+    .hero-media img {
+        height: auto !important;
+        aspect-ratio: auto !important;
+        object-fit: contain !important;
+    }
+}
