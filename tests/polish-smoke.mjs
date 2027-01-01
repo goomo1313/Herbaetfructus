@@ -4,11 +4,9 @@ import { createContext, runInContext } from 'node:vm';
 import test from 'node:test';
 
 const html = readFileSync('index.html','utf8');
-const inline = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter(m=>!/\\btype\\s*=\\s*["']application\\/ld\\+json["']/i.test(m[1]))
-    .map(m=>m[2]).filter(Boolean).join('\\n');
-    .map(m=>m[1]).filter(Boolean).join('\n');
-
+const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(m=>!/\btype\s*=\s*["']application\/ld\+json["']/i.test(m[1]))
+    .map(m=>m[2]).filter(Boolean).join('\n');
 function site(remoteMode = 'equal') {
     const alerts = [], toasts = [], offsets = [];
     let writes = 0;
