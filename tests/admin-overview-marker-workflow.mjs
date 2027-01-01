@@ -7,10 +7,9 @@ const html=readFileSync('index.html','utf8');
 const enhancements=readFileSync('site-enhancements.js','utf8');
 const bulk=readFileSync('variety-bulk.js','utf8');
 const drafts=readFileSync('draft-varieties.js','utf8');
-const inline=[...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
- .filter(match=>!/\\btype\\s*=\\s*["']application\\/ld\\+json["']/i.test(match[1]))
- .map(match=>match[2]).filter(Boolean).join('\\n');
-
+const inline=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+ .filter(match=>!/\btype\s*=\s*["']application\/ld\+json["']/i.test(match[1]))
+ .map(match=>match[2]).filter(Boolean).join('\n');
 const publicRows=[
  {name:'Ildi',section:'paradajky',hidden:false,info:'Žltá paradajka',type:'Multiflora',color:'Žltá',stock:4,img:'https://example.org/i.jpg',price:'1.5'},
  {name:'Skrytá odroda',section:'paradajky',hidden:true,info:'Skrytý test',type:'Cherry',color:'Červená',stock:1},
