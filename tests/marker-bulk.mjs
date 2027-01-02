@@ -6,7 +6,7 @@ import {splitMarkers,makeZip,MAX_NAMES,BATCH_SIZE} from '../marker-batches.mjs';
 import {publicProfiles,renderProfile,mainLogo} from '../scripts/variety-seo-lib.mjs';
 
 const html=readFileSync('index.html','utf8');
-const script=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(Boolean).join('\n');
+const script=[...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(Boolean).join('\n');
 
 test('30 vybraných odrôd sa spracuje do troch bezpečných dávok 12/12/6',()=>{
  assert.equal(MAX_NAMES,60);
