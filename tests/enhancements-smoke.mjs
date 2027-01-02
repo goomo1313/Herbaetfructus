@@ -6,7 +6,7 @@ import test from 'node:test';
 const html=readFileSync('index.html','utf8');
 const code=readFileSync('site-enhancements.js','utf8');
 const css=readFileSync('site-enhancements.css','utf8');
-const inline=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+const inline=[...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(x=>x[1]).filter(Boolean).join('\n');
 
 function makeEnvironment() {
