@@ -6,7 +6,7 @@ import { createContext, runInContext, Script } from 'node:vm';
 const html = readFileSync('index.html', 'utf8');
 const confirmation = readFileSync('dakujeme.html', 'utf8');
 const legalNotes = readFileSync('PRAVNE_OVERENIE_PRE_SPRAVCU.md', 'utf8');
-const script = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+const script = [...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]).filter(Boolean).join('\n');
 
 function site() {
