@@ -9,7 +9,7 @@ const tool=readFileSync('3d/index.html','utf8');
 const scad=readFileSync('3d/model/plant-markers.scad','utf8');
 const main=readFileSync('generator-3d.js','utf8');
 const worker=readFileSync('generator-3d-worker.js','utf8');
-const app=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(Boolean).join('\n');
+const app=[...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(Boolean).join('\n');
 
 test('generátor má skutočný pôvodný OpenSCAD profil, 12 voliteľných názvov a nastaviteľné rozmery',()=>{
  assert.match(scad,/module stick_profile\(\)/);
