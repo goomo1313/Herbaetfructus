@@ -5,7 +5,7 @@ import test from 'node:test';
 
 const html = readFileSync('index.html', 'utf8');
 const editorial = readFileSync('editorial-content.js', 'utf8');
-const app = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(Boolean).join('\n');
+const app = [...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(Boolean).join('\n');
 
 function site() {
     const controls = {};
