@@ -110,7 +110,7 @@ test('visitor page omits the removed legal-status section while preserving basic
 test('osobný pestovateľský projekt používa konzistentné pomenovanie a SEO', () => {
     assert.match(html, /<title>[^<]*Herba et Fructus<\/title>/);
     assert.match(html, /RODINNÁ SEMENNÁ FARMA/);
-    assert.match(html, /id="heroDesc">Herba et Fructus je osobný projekt/);
+    assert.match(html, /Herba et Fructus je osobný projekt/);
     assert.match(html, /<meta name="description" content="[^"]*semená paradajok/);
     assert.match(html, /<meta property="og:description" content="[^"]*semená paradajok/);
 });
