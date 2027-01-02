@@ -102,7 +102,7 @@ ${next?`<a href="/clanky/${slug(next)}/"><span>Nasledujúci článok →</span><
 </nav>
 <p class="back-to-blog"><a href="/clanky/">← Všetky pestovateľské články</a></p>
 </main>
-<footer class="page-footer">© Herba et Fructus · Osobný projekt · <a href="/">Späť na hlavnú stránku</a></footer>
+<footer class="page-footer">© Herba et Fructus · Rodinná semenná farma · <a href="/">Späť na hlavnú stránku</a></footer>
 </body></html>
 `;
 }
@@ -142,7 +142,7 @@ ${sharedHeader(mainSiteLogo(), "blog")}
 </aside>
 <ul class="archive-grid">${cards}</ul>
 </main>
-<footer class="page-footer">© Herba et Fructus · Osobný projekt · <a href="/">Späť na hlavnú stránku</a></footer>
+<footer class="page-footer">© Herba et Fructus · Rodinná semenná farma · <a href="/">Späť na hlavnú stránku</a></footer>
 </body></html>
 `;
 }
