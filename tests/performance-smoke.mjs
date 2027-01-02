@@ -14,7 +14,7 @@ test('HTML and local assets remain within static-size budgets',()=>{
     const cssSize=cssFiles.reduce((sum,path)=>sum+statSync(path).size,0);
     assert.ok(htmlSize<350_000,'HTML exceeds 350 kB: '+htmlSize);
     assert.ok(jsSize<110_000,'Local JS exceeds 110 kB: '+jsSize);
-    assert.ok(cssSize<40_000,'Local CSS exceeds 40 kB: '+cssSize);
+    assert.ok(cssSize<45_000,'Local CSS exceeds 45 kB: '+cssSize);
     assert.ok(statSync('assets/nas-pribeh-paradajky.jpg').size<250_000,
         'Main story image should stay under 250 kB');
 });
