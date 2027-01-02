@@ -1,4 +1,5 @@
 name: Kontrola webu Herba et Fructus
+# Full regression suite also validates generated article pages after SEO sync.
 
 on:
   push:
