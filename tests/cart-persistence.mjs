@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {createContext,runInContext} from 'node:vm';
 
 const page=readFileSync('index.html','utf8');
-const appScript=[...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match=>match[1]).filter(x=>x.trim()).join('\n');
+const appScript=[...page.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map(match=>match[1]).filter(x=>x.trim()).join('\n');
 const thanks=readFileSync('dakujeme.html','utf8');
-const thanksScript=[...thanks.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(x=>x.trim()).join('\n');
+const thanksScript=[...thanks.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(x=>x.trim()).join('\n');
 
 function environment() {
  const local=new Map(),session=new Map();
