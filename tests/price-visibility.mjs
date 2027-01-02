@@ -6,7 +6,7 @@ import test from 'node:test';
 const html=readFileSync('index.html','utf8');
 const catalogue=readFileSync('catalogue-ui.js','utf8');
 const enhancements=readFileSync('site-enhancements.js','utf8');
-const app=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+const app=[...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(m=>m[1]).filter(Boolean).join('\n');
 
 function environment() {
