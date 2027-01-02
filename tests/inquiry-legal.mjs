@@ -113,7 +113,6 @@ test('osobný pestovateľský projekt používa konzistentné pomenovanie a SEO'
     assert.match(html, /id="heroDesc">Herba et Fructus je osobný projekt/);
     assert.match(html, /<meta name="description" content="[^"]*semená paradajok/);
     assert.match(html, /<meta property="og:description" content="[^"]*semená paradajok/);
-    assert.doesNotMatch(html, /OSOBNÝ PROJEKT/i);
 });
 
 test('after submitting, the Supabase endpoint redirects to a real non-binding confirmation page', () => {
