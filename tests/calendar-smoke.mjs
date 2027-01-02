@@ -5,7 +5,7 @@ import test from 'node:test';
 
 const html = readFileSync('index.html','utf8');
 const calendarCss = readFileSync('garden-calendar.css','utf8');
-const inline = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+const inline = [...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(m => m[1]).filter(Boolean).join('\n');
 
 test('celoročný kalendár má všetkých 12 mesiacov a klimatickú výhradu', () => {
