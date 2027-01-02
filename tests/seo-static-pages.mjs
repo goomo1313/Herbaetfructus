@@ -52,7 +52,7 @@ test('blog uchoval rozbaľovanie, statické odkazy a osobný projekt',()=>{
  assert.match(html,/blog-permalink/);
  assert.match(html,/href="\/clanky\/"/);
  assert.match(html,/Herba et Fructus je osobný projekt/);
- assert.doesNotMatch(html,/RODINNÁ SEMENNÁ FARMA|rodinná semenná farma/i);
+ assert.match(html,/Rodinná semenná farma/);
 });
 
 
@@ -72,8 +72,8 @@ test('všetky články aj archív používajú rovnaké originálne SVG logo ako
 test("osobný projekt je vo všetkých verejných článkoch",()=>{
  for(const path of ["clanky/index.html",...posts.map(p=>"clanky/"+p.id.slice(3)+"/index.html")]){
   const page=readFileSync(path,"utf8");
-  assert.match(page,/OSOBNÝ PROJEKT/,path);
-  assert.match(page,/© Herba et Fructus · Osobný projekt ·/,path);
-  assert.doesNotMatch(page,/RODINNÁ SEMENNÁ FARMA|Rodinná semenná farma/i,path);
+  assert.match(page,/Rodinná semenná farma/,path);
+  assert.match(page,/© Herba et Fructus · Rodinná semenná farma ·/,path);
+  assert.doesNotMatch(page,/OSOBNÝ PROJEKT/i,path);
  }
 });
