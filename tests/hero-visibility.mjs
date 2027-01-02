@@ -97,7 +97,7 @@ test('otvorenie kalendára v blogu vypne prichytenú navigáciu a zatvorenie ju 
 });
 
 test('úvod propaguje jediný hlavný katalóg, nie duplicitný archív', () => {
-    assert.match(html, /<button type="button" onclick="switchSection\('paradajky'\)">Prezrieť odrody paradajok<\/button>/);
+    assert.match(html, /<button type="button" onclick="switchSection\('paradajky'\)">Prezrieť katalóg odrôd<\/button>/);
     assert.doesNotMatch(html, /<a class="hero-archive-link" href="\/odrody\/">/);
     assert.match(html, /<footer>[\s\S]*href="\/#sekcia=paradajky"/);
 });
