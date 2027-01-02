@@ -4,7 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { createContext, runInContext, Script } from 'node:vm';
 
 const html = readFileSync('index.html', 'utf8');
-const script = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+const script = [...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(result => result[1]).filter(Boolean).join('\n');
 const photoPath = 'assets/nas-pribeh-paradajky.jpg';
 
