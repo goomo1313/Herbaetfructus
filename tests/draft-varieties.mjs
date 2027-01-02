@@ -7,7 +7,7 @@ import {publicProfiles} from '../scripts/variety-seo-lib.mjs';
 const html=readFileSync('index.html','utf8');
 const js=readFileSync('draft-varieties.js','utf8');
 const sql=readFileSync('SUPABASE_PRIPRAVUJEME.sql','utf8');
-const appScript=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(x=>x[1]).filter(Boolean).join('\n');
+const appScript=[...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map(x=>x[1]).filter(Boolean).join('\n');
 
 const original={name:'Ildi',section:'paradajky',hidden:false,type:'Multiflora',color:'Žltá',
  info:'Hotový opis',img:'https://example.org/ildi.jpg',price:'1.5',stock:2,seedsPerPack:'10 ks'};
