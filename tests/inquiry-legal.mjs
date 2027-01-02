@@ -60,7 +60,7 @@ test('selection summary is first, full selector is optional and closed initially
     assert.match(html, /<details class="form-accordion form-selection-edit" id="formSelectionEditor">/);
     assert.ok(!html.includes('<details class="form-accordion" open>'));
     assert.match(html, /id="formTomatoSelector"/);
-    assert.match(html, /Vrátiť sa do katalógu paradajok/);
+    assert.match(html, /Chcem upraviť výber alebo pridať ďalšiu odrodu/);
 });
 
 test('simple inquiry requests only minimal personal data and no early payment', () => {
@@ -109,11 +109,11 @@ test('visitor page omits the removed legal-status section while preserving basic
 
 test('osobný pestovateľský projekt používa konzistentné pomenovanie a SEO', () => {
     assert.match(html, /<title>[^<]*Herba et Fructus<\/title>/);
-    assert.match(html, /OSOBNÝ PROJEKT/);
+    assert.match(html, /RODINNÁ SEMENNÁ FARMA/);
     assert.match(html, /id="heroDesc">Herba et Fructus je osobný projekt/);
     assert.match(html, /<meta name="description" content="[^"]*semená paradajok/);
     assert.match(html, /<meta property="og:description" content="[^"]*semená paradajok/);
-    assert.doesNotMatch(html, /RODINNÁ SEMENNÁ FARMA|rodinná semenná farma/i);
+    assert.doesNotMatch(html, /OSOBNÝ PROJEKT/i);
 });
 
 test('after submitting, the Supabase endpoint redirects to a real non-binding confirmation page', () => {
