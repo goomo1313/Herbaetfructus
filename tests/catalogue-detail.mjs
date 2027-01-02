@@ -6,7 +6,7 @@ import test from 'node:test';
 const html = readFileSync('index.html', 'utf8');
 const catalogueCode = readFileSync('catalogue-ui.js', 'utf8');
 const catalogueCss = readFileSync('catalogue-ui.css', 'utf8');
-const inlineCode = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+const inlineCode = [...html.matchAll(/<script(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]).filter(Boolean).join('\n');
 
 function element() {
